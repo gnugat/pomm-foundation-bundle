@@ -1,6 +1,6 @@
 {
     "name": "gnugat/pomm-foundation-bundle",
-    "description": "A pomm-project/foundation integration in symfony",
+    "description": "A conserto/pomm-foundation integration in symfony",
     "type": "symfony-bundle",
     "license": "MIT",
     "authors": [
@@ -22,8 +22,8 @@
         }
     },
     "require": {
-        "php": "^8.0",
-        "pomm-project/foundation": "^2.0",
+        "php": "^8.1",
+        "conserto/pomm-foundation": "3.2.4",
         "symfony/http-kernel": "^6.0",
         "symfony/dependency-injection": "^6.0",
         "symfony/config": "^6.0",

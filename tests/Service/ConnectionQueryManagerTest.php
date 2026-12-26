@@ -258,4 +258,37 @@ class ConnectionQueryManagerTest extends TestCase
 
         self::assertSame(self::MY_TIMESTAMP, $timestampResult);
     }
+
+    /**
+     * @test
+     */
+    public function it_can_use_date_time_immutable_timestamp_parameters(): void
+    {
+        date_default_timezone_set('UTC');
+        $this->applicationTester->run([
+            'gnugat-pomm-foundation:database:drop',
+        ]);
+        $this->applicationTester->run([
+            'gnugat-pomm-foundation:database:create',
+        ]);
+
+        $this->queryManager->query(self::CREATE_MY_TIMESTAMP_TABLE);
+        $this->queryManager->query(self::INSERT_INTO_MY_TIMESTAMP_TABLE, [
+            \DateTimeImmutable::createFromFormat(
+                ConnectionQueryManager::TIMESTAMP_FORMAT,
+                self::MY_TIMESTAMP,
+            ),
+        ]);
+        $timestampResult = $this->queryManager->query(
+            self::SELECT_MY_TIMESTAMP_TABLE,
+        )->current()['my_timestamp']->format(
+            ConnectionQueryManager::TIMESTAMP_FORMAT,
+        );
+
+        $this->applicationTester->run([
+            'gnugat-pomm-foundation:database:drop',
+        ]);
+
+        self::assertSame(self::MY_TIMESTAMP, $timestampResult);
+    }
 }

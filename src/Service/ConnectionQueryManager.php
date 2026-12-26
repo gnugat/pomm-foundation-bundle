@@ -49,6 +49,9 @@ class ConnectionQueryManager implements QueryManagerInterface
             $database => [
                 'dsn' => "pgsql://{$username}:{$password}@{$host}:{$port}/{$database}",
                 'class:session_builder' => '\PommProject\Foundation\SessionBuilder',
+                // Opens a new connection each time: conserto/pomm-foundation does the opposite
+                // of what this option says from 3.1 to 4.x, it has been fixed in 5.0
+                'connection:persist' => true,
             ],
         ]);
     }
@@ -56,7 +59,7 @@ class ConnectionQueryManager implements QueryManagerInterface
     /**
      * {@inheritdoc}
      */
-    public function query($sql, array $parameters = [])
+    public function query(string $sql, array $parameters = []): \Iterator
     {
         foreach ($parameters as $index => $parameter) {
             if (true === is_bool($parameter)) {
@@ -64,7 +67,7 @@ class ConnectionQueryManager implements QueryManagerInterface
 
                 continue;
             }
-            if ($parameter instanceof \DateTime) {
+            if ($parameter instanceof \DateTimeInterface) {
                 $parameters[$index] = $parameter->format(
                     self::TIMESTAMP_FORMAT,
                 );

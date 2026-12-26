@@ -1,5 +1,23 @@
 # CHANGELOG
 
+## v0.8.0: PHP 8.1 & Conserto's Pomm Foundation
+
+* bumped requirement to PHP 8.1
+* replaced `pomm-project/foundation`, which is abandoned,
+  with its maintained fork `conserto/pomm-foundation` 3.2.4
+
+> **Note**: the version is locked because the `connection:persist` option does
+> the opposite of its documentation from 3.1 to 4.x, which was fixed in 5.0
+
+`ConnectionQueryManager` has also been changed:
+
+* converts `\DateTimeImmutable` parameters to string, as it does for `\DateTime`
+* added type declarations to `query`
+
+> **BC break**: classes that extend `ConnectionQueryManager` or implement
+> `QueryManagerInterface` now need to have the same types in `query`:
+> `query(string $sql, array $parameters = []): \Iterator`
+
 ## v0.7.0: PHP 8.0 & Symfony 6
 
 * bumped requirement to PHP 8.0

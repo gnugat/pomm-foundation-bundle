@@ -1,6 +1,6 @@
 # PommFoundation Bundle
 
-A [pomm-project/foundation](https://github.com/pomm-project/Foundation)
+A [conserto/pomm-foundation](https://github.com/Conserto/pomm-foundation)
 integration in [Symfony](http://symfony.com/).
 
 This bundle provides Console Commands for your database, as well as a
@@ -20,7 +20,7 @@ Connection, which is important when the application is a long running process
 It also provides support parameter conversion for:
 
 * booleans: from `false` to `'f'` and from `true` to `'t'`
-* `\DateTime`: string formatted as `Y-m-d H:i:s T`
+* `\DateTimeInterface`: string formatted as `Y-m-d H:i:s T`
 
 ## Integrations
 
@@ -55,7 +55,7 @@ parameters:
 Then install `gnugat/pomm-foundation-bundle` using [Composer](https://getcomposer.org/download/):
 
 ```
-composer require gnugat/pomm-foundation-bundle:^0.6
+composer require gnugat/pomm-foundation-bundle:^0.8
 ```
 
 Finally add the following in your `config/bundles.php`:
