@@ -69,6 +69,11 @@ class ConnectionQueryManager implements QueryManagerInterface
 
                 continue;
             }
+            if (true === is_float($parameter)) {
+                $parameters[$index] = (string) $parameter;
+
+                continue;
+            }
             if ($parameter instanceof \DateTimeInterface) {
                 $parameters[$index] = $parameter->format(
                     self::TIMESTAMP_FORMAT,

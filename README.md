@@ -20,6 +20,7 @@ Connection, which is important when the application is a long running process
 It also provides support parameter conversion for:
 
 * booleans: from `false` to `'f'` and from `true` to `'t'`
+* floats: to string (e.g. from `0.75` to `'0.75'`)
 * `\DateTimeInterface`: string formatted as `Y-m-d H:i:s T`
 
 ## Integrations

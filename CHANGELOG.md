@@ -6,6 +6,7 @@
 * bumped requirement to `conserto/pomm-foundation` 5.0
 * removed the `connection:persist` option, as Pomm 5 opens a new connection by default
 * URL encoded the username and password given to Pomm, and allowed empty passwords
+* converts `float` parameters to string, as Pomm 5 deprecates sending them without a type
 
 > **BC break**: Pomm 5 is stricter with the values of typed parameters (e.g. `$*::int4`),
 > see its [upgrade guide](https://github.com/Conserto/pomm-foundation/blob/master/UPGRADE-5.0.md)
