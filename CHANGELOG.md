@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## v0.9.1: Symfony 8
+
+* allowed Symfony 8 (Symfony 6 and 7 are still allowed)
+
 ## v0.9.0: PHP 8.4 & Pomm Foundation 5
 
 * bumped requirement to PHP 8.4
