@@ -45,13 +45,15 @@ class ConnectionQueryManager implements QueryManagerInterface
         string $username,
         string $password,
     ) {
+        // Pomm only accepts URL encoded credentials, and no `:` without a password
+        $credentials = rawurlencode($username);
+        if ('' !== $password) {
+            $credentials .= ':'.rawurlencode($password);
+        }
         $this->pomm = new Pomm([
             $database => [
-                'dsn' => "pgsql://{$username}:{$password}@{$host}:{$port}/{$database}",
+                'dsn' => "pgsql://{$credentials}@{$host}:{$port}/{$database}",
                 'class:session_builder' => '\PommProject\Foundation\SessionBuilder',
-                // Opens a new connection each time: conserto/pomm-foundation does the opposite
-                // of what this option says from 3.1 to 4.x, it has been fixed in 5.0
-                'connection:persist' => true,
             ],
         ]);
     }
@@ -64,6 +66,11 @@ class ConnectionQueryManager implements QueryManagerInterface
         foreach ($parameters as $index => $parameter) {
             if (true === is_bool($parameter)) {
                 $parameters[$index] = $parameter ? 't' : 'f';
+
+                continue;
+            }
+            if (true === is_float($parameter)) {
+                $parameters[$index] = (string) $parameter;
 
                 continue;
             }

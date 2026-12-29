@@ -291,4 +291,50 @@ class ConnectionQueryManagerTest extends TestCase
 
         self::assertSame(self::MY_TIMESTAMP, $timestampResult);
     }
+
+    /**
+     * @test
+     */
+    public function it_can_use_float_parameters(): void
+    {
+        $queryManager = new ConnectionQueryManager('127.0.0.1', '5432', 'postgres', 'postgres', '');
+        $deprecations = [];
+        set_error_handler(static function (int $type, string $message) use (&$deprecations): bool {
+            $deprecations[] = $message;
+
+            return true;
+        }, \E_USER_DEPRECATED);
+
+        try {
+            $result = iterator_to_array($queryManager->query('SELECT CAST($* AS float8) AS my_float', [0.75]));
+        } finally {
+            restore_error_handler();
+            $queryManager->shutdown();
+        }
+
+        self::assertSame([['my_float' => 0.75]], $result);
+        self::assertSame([], $deprecations);
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider passwords
+     */
+    public function it_can_use_any_password(string $password): void
+    {
+        $queryManager = new ConnectionQueryManager('127.0.0.1', '5432', 'postgres', 'postgres', $password);
+
+        $result = iterator_to_array($queryManager->query('SELECT 1 AS one'));
+        $queryManager->shutdown();
+
+        self::assertSame([['one' => 1]], $result);
+    }
+
+    public static function passwords(): iterable
+    {
+        yield 'empty' => [''];
+        yield 'letters' => ['password'];
+        yield 'special characters' => ['p@ss:w/rd #1?&%20+é\'"\\'];
+    }
 }
